@@ -16,6 +16,12 @@ os.chdir(ROOT)
 SITE = "https://ismailsabor.com"
 GOAT = "ismailsabor"
 
+# Adresse affichée sur la page d'accueil, lue dans la variable d'environnement
+# CONTACT_EMAIL (sous Mac ou Linux : CONTACT_EMAIL=... python3 _source/build.py).
+CONTACT = html.escape(os.environ.get("CONTACT_EMAIL", "").strip())
+if "@" not in CONTACT:
+    raise SystemExit("Définir d'abord la variable d'environnement CONTACT_EMAIL.")
+
 # --------------------------------------------------------------------------
 # Données
 # --------------------------------------------------------------------------
@@ -598,7 +604,7 @@ def build_index():
     <div>
       <h2>Une question ?</h2>
       <p>Élèves, parents ou collègues : écrivez-moi via le formulaire ou directement par e-mail.</p>
-      <a class="mail" href="mailto:isma9l.s1bor@gmail.com">isma9l.s1bor@gmail.com</a>
+      <a class="mail" href="mailto:{CONTACT}">{CONTACT}</a>
       <div class="socials">{socials}</div>
     </div>
     <form class="contact-form" id="contact-form" action="https://formspree.io/f/mblrjbar" method="POST">
