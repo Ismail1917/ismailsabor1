@@ -31,27 +31,23 @@
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <ul class="nav"><li><a href="index.html">Accueil</a></li><li><a href="Cours.html">Cours & TD</a></li><li><a href="Devoirs.html">Devoirs</a></li><li><a href="verslexcellence.html" aria-current="page">Vers l’Excellence</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+    <ul class="nav"><li><a href="index.html">Accueil</a></li><li><a href="Cours.html">Cours et TD</a></li><li><a href="Devoirs.html">Devoirs</a></li><li><a href="verslexcellence.html" aria-current="page">Vers l’Excellence</a></li><li><a href="index.html#contact">Contact</a></li></ul>
   </div>
 </header>
 <main>
-
-<div class="wrap">
-  <div class="page-head">
-    <div class="eyebrow">Préparation aux concours</div>
+<div class="bandeau">
+  <div class="wrap">
     <h1>Vers l’Excellence</h1>
     <p class="lead">Des sujets inspirés des concours de mathématiques français et marocains, adaptés au programme de première année TSI. Chaque sujet indique les chapitres à maîtriser et un niveau de difficulté pour guider votre progression.</p>
   </div>
-  <div class="legend">
-    <span class="stars" role="img" aria-label="Difficulté 1 sur 3 : Accessible"><svg viewBox="0 0 24 24" class="on"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><svg viewBox="0 0 24 24" class="off"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><svg viewBox="0 0 24 24" class="off"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><span class="stars-label">Accessible</span></span> <span class="stars" role="img" aria-label="Difficulté 2 sur 3 : Intermédiaire"><svg viewBox="0 0 24 24" class="on"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><svg viewBox="0 0 24 24" class="off"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><span class="stars-label">Intermédiaire</span></span> <span class="stars" role="img" aria-label="Difficulté 3 sur 3 : Exigeant"><svg viewBox="0 0 24 24" class="on"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><span class="stars-label">Exigeant</span></span>
-  </div>
+</div>
+
+<div class="wrap contenu">
   <div class="toolbar">
-    <label class="search" style="margin-left:0;max-width:380px">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-      <select id="chap" aria-label="Filtrer par chapitre" style="width:100%;padding:9px 14px 9px 38px;border-radius:999px;border:1.5px solid var(--line);font:inherit;background:var(--card)">
-        <option value="">Tous les chapitres</option><option value="5">Ch. 5 — Calcul algébrique</option><option value="6">Ch. 6 — Primitives et calcul intégral</option><option value="7">Ch. 7 — Équations différentielles linéaires</option><option value="13">Ch. 13 — Suites numériques</option><option value="16">Ch. 16 — Dérivabilité</option><option value="18">Ch. 18 — Calcul matriciel</option><option value="19">Ch. 19 — Polynômes et fractions rationnelles</option><option value="20">Ch. 20 — Espaces vectoriels</option><option value="21">Ch. 21 — Espaces vectoriels de dimension finie</option><option value="22">Ch. 22 — Applications linéaires</option><option value="23">Ch. 23 — Représentations matricielles</option>
-      </select>
-    </label>
+    <div class="legend"><span class="stars" role="img" aria-label="Difficulté 1 sur 3 : Accessible"><svg viewBox="0 0 24 24" class="on"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><svg viewBox="0 0 24 24" class="off"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><svg viewBox="0 0 24 24" class="off"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><span class="stars-label">Accessible</span></span> <span class="stars" role="img" aria-label="Difficulté 2 sur 3 : Intermédiaire"><svg viewBox="0 0 24 24" class="on"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><svg viewBox="0 0 24 24" class="off"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><span class="stars-label">Intermédiaire</span></span> <span class="stars" role="img" aria-label="Difficulté 3 sur 3 : Exigeant"><svg viewBox="0 0 24 24" class="on"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg><span class="stars-label">Exigeant</span></span></div>
+    <select id="chap" class="search" aria-label="Filtrer par chapitre">
+      <option value="">Tous les chapitres</option><option value="5">Ch. 5 — Calcul algébrique</option><option value="6">Ch. 6 — Primitives et calcul intégral</option><option value="7">Ch. 7 — Équations différentielles linéaires</option><option value="13">Ch. 13 — Suites numériques</option><option value="16">Ch. 16 — Dérivabilité</option><option value="18">Ch. 18 — Calcul matriciel</option><option value="19">Ch. 19 — Polynômes et fractions rationnelles</option><option value="20">Ch. 20 — Espaces vectoriels</option><option value="21">Ch. 21 — Espaces vectoriels de dimension finie</option><option value="22">Ch. 22 — Applications linéaires</option><option value="23">Ch. 23 — Représentations matricielles</option>
+    </select>
   </div>
   <div class="cards">
     <article class="card" data-chap="5 6" data-diff="2">

@@ -31,35 +31,599 @@
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <ul class="nav"><li><a href="index.html" aria-current="page">Accueil</a></li><li><a href="Cours.html">Cours & TD</a></li><li><a href="Devoirs.html">Devoirs</a></li><li><a href="verslexcellence.html">Vers l’Excellence</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+    <ul class="nav"><li><a href="index.html" aria-current="page">Accueil</a></li><li><a href="Cours.html">Cours et TD</a></li><li><a href="Devoirs.html">Devoirs</a></li><li><a href="verslexcellence.html">Vers l’Excellence</a></li><li><a href="index.html#contact">Contact</a></li></ul>
   </div>
 </header>
 <main>
-
-<section class="hero">
+<div class="bandeau">
   <div class="wrap">
-    <h1>Maybe it’s not about <em>being</em>,<br>but <em>becoming</em>.</h1>
-    <p>Cours, TD et sujets de préparation aux concours de mathématiques pour la première année TSI.</p>
-    <div class="actions">
-      <a class="btn solid-light" href="Cours.html">Accéder aux cours &amp; TD</a>
-      <a class="btn light" href="verslexcellence.html">Vers l’Excellence</a>
+    <div class="accroche">
+      <h1>Maybe it’s not about being, but <em>becoming</em>.</h1>
+      <p class="lead">Cours, TD et sujets de préparation aux concours de mathématiques pour les classes préparatoires.</p>
+    </div>
+    <div class="onglets" role="group" aria-label="Choisir la classe">
+      <button type="button" data-classe="tsi" aria-pressed="true"><strong>TSI</strong><span>1ère année, 24 chapitres</span></button>
+      <button type="button" data-classe="mpsi" aria-pressed="false"><strong>MPSI</strong><span>1ère année, 28 chapitres</span></button>
     </div>
   </div>
-</section>
+</div>
 
-<div class="wrap">
-  <div class="quick">
-    <a href="Cours.html"><div class="eyebrow">Élèves</div><h3>Cours &amp; TD</h3><p>Polycopiés de cours et feuilles d’exercices, chapitre par chapitre.</p><span class="count">24 chapitres →</span></a>
-    <a href="Devoirs.html"><div class="eyebrow">Élèves</div><h3>Devoirs</h3><p>Devoirs surveillés de l’année et devoirs libres pour s’entraîner.</p><span class="count">8 devoirs →</span></a>
-    <a href="verslexcellence.html"><div class="eyebrow">Concours</div><h3>Vers l’Excellence</h3><p>Sujets de concours adaptés, classés par difficulté.</p><span class="count">7 sujets →</span></a>
-  </div>
+<div class="wrap" id="chapitres">
+  <noscript><style>.panneau[hidden] { display: block; }</style></noscript>
+  <section class="panneau" data-panneau="tsi" aria-label="Chapitres TSI">
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Filtrer par thème"><button type="button" class="chip" data-filter="all" aria-pressed="true">Tous</button><button type="button" class="chip" data-filter="fond" aria-pressed="false">Fondamentaux</button><button type="button" class="chip" data-filter="analyse" aria-pressed="false">Analyse</button><button type="button" class="chip" data-filter="algebre" aria-pressed="false">Algèbre</button><button type="button" class="chip" data-filter="geo" aria-pressed="false">Géométrie</button></div>
+      <input class="search" type="search" placeholder="Rechercher un chapitre" aria-label="Rechercher un chapitre">
+    </div>
+    <ol class="chapters">
+      <li class="chapter" id="ch00" data-theme="fond" data-search="0 rappels calculatoires les techniques de calcul indispensables, abordées d’un point de vue pratique. le but de ce chapitre est de mettre en œuvre des techniques de calcul indispensables en mathématiques et dans les autres disciplines scientifiques. les définitions précises et les constructions rigoureuses sont à étudier ultérieurement. le point de vue adopté ici est essentiellement pratique. fondamentaux">
+        <span class="num">0</span>
+        <div class="corps">
+          <h3>Rappels calculatoires</h3>
+          <p class="summary">Les techniques de calcul indispensables, abordées d’un point de vue pratique.</p>
+          <details><summary>Programme du chapitre</summary><p>Le but de ce chapitre est de mettre en œuvre des techniques de calcul indispensables en mathématiques et dans les autres disciplines scientifiques. Les définitions précises et les constructions rigoureuses sont à étudier ultérieurement. Le point de vue adopté ici est essentiellement pratique.</p></details>
+        </div>
+        <div class="meta"><strong>Fondamentaux</strong><span>Mis à jour le 5 sept. 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours00_rappels-calculatoires.pdf" data-goatcounter-click="cours-00-rappels-calculatoires" data-goatcounter-title="Cours 0 — Rappels calculatoires" aria-label="Cours, chapitre 0 : Rappels calculatoires, 10 pages">Cours <small>10 p.</small></a><a class="btn small" href="td/TD00_rappels-calculatoires.pdf" data-goatcounter-click="td-00-rappels-calculatoires" data-goatcounter-title="TD 0 — Rappels calculatoires" aria-label="TD, chapitre 0 : Rappels calculatoires, 3 pages">TD <small>3 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch01" data-theme="algebre" data-search="1 nombres complexes formes algébrique et exponentielle, équations du second degré, racines n-ièmes, géométrie. le but de ce chapitre est de consolider et d’approfondir les notions de nombres complexes acquises en classe de terminale. l’étude algébrique de l’ensemble ℂ, la résolution des équations algébriques (second degré, racines n-ièmes de l’unité), l’introduction de l’exponentielle complexe et l’interprétation géométrique des nombres complexes sont les aspects que nous y aborderons. algèbre">
+        <span class="num">1</span>
+        <div class="corps">
+          <h3>Nombres complexes</h3>
+          <p class="summary">Formes algébrique et exponentielle, équations du second degré, racines n-ièmes, géométrie.</p>
+          <details><summary>Programme du chapitre</summary><p>Le but de ce chapitre est de consolider et d’approfondir les notions de nombres complexes acquises en classe de terminale. L’étude algébrique de l’ensemble ℂ, la résolution des équations algébriques (second degré, racines n-ièmes de l’unité), l’introduction de l’exponentielle complexe et l’interprétation géométrique des nombres complexes sont les aspects que nous y aborderons.</p></details>
+        </div>
+        <div class="meta"><strong>Algèbre</strong><span>Mis à jour le 13 sept. 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours01_nombres-complexes.pdf" data-goatcounter-click="cours-01-nombres-complexes" data-goatcounter-title="Cours 1 — Nombres complexes" aria-label="Cours, chapitre 1 : Nombres complexes, 17 pages">Cours <small>17 p.</small></a><a class="btn small" href="td/TD01_nombres-complexes.pdf" data-goatcounter-click="td-01-nombres-complexes" data-goatcounter-title="TD 1 — Nombres complexes" aria-label="TD, chapitre 1 : Nombres complexes, 5 pages">TD <small>5 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch02" data-theme="analyse" data-search="2 généralités sur les fonctions parité, monotonie, branches infinies et bijections. l’objectif de ce chapitre est de présenter les notions fondamentales relatives aux fonctions d’une variable réelle (parité, monotonie, branches infinies, etc.) et d’introduire une section dédiée à la notion de bijection. analyse">
+        <span class="num">2</span>
+        <div class="corps">
+          <h3>Généralités sur les fonctions</h3>
+          <p class="summary">Parité, monotonie, branches infinies et bijections.</p>
+          <details><summary>Programme du chapitre</summary><p>L’objectif de ce chapitre est de présenter les notions fondamentales relatives aux fonctions d’une variable réelle (parité, monotonie, branches infinies, etc.) et d’introduire une section dédiée à la notion de bijection.</p></details>
+        </div>
+        <div class="meta"><strong>Analyse</strong><span>Mis à jour le 17 sept. 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours02_etude-globale-des-fonctions.pdf" data-goatcounter-click="cours-02-etude-globale-des-fonctions" data-goatcounter-title="Cours 2 — Généralités sur les fonctions" aria-label="Cours, chapitre 2 : Généralités sur les fonctions, 15 pages">Cours <small>15 p.</small></a><a class="btn small" href="td/TD02_etude-globale-des-fonctions.pdf" data-goatcounter-click="td-02-etude-globale-des-fonctions" data-goatcounter-title="TD 2 — Généralités sur les fonctions" aria-label="TD, chapitre 2 : Généralités sur les fonctions, 2 pages">TD <small>2 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch03" data-theme="analyse" data-search="3 fonctions usuelles fonctions trigonométriques, hyperboliques et leurs réciproques. nous présentons les fonctions usuelles telles que le sinus et le cosinus. leur existence est admise, mais leurs principales propriétés sont étudiées afin d’introduire d’autres fonctions importantes. l’objectif est de donner une bonne maîtrise de ces fonctions : savoir lire et tracer leur graphe, définir les fonctions réciproques (trigonométriques et hyperboliques) et manipuler des relations essentielles comme les formules d’addition. analyse">
+        <span class="num">3</span>
+        <div class="corps">
+          <h3>Fonctions usuelles</h3>
+          <p class="summary">Fonctions trigonométriques, hyperboliques et leurs réciproques.</p>
+          <details><summary>Programme du chapitre</summary><p>Nous présentons les fonctions usuelles telles que le sinus et le cosinus. Leur existence est admise, mais leurs principales propriétés sont étudiées afin d’introduire d’autres fonctions importantes. L’objectif est de donner une bonne maîtrise de ces fonctions : savoir lire et tracer leur graphe, définir les fonctions réciproques (trigonométriques et hyperboliques) et manipuler des relations essentielles comme les formules d’addition.</p></details>
+        </div>
+        <div class="meta"><strong>Analyse</strong><span>Mis à jour le 5 déc. 2025</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours03_fonctions-usuelles.pdf" data-goatcounter-click="cours-03-fonctions-usuelles" data-goatcounter-title="Cours 3 — Fonctions usuelles" aria-label="Cours, chapitre 3 : Fonctions usuelles, 6 pages">Cours <small>6 p.</small></a><a class="btn small" href="td/TD03_fonctions-usuelles.pdf" data-goatcounter-click="td-03-fonctions-usuelles" data-goatcounter-title="TD 3 — Fonctions usuelles" aria-label="TD, chapitre 3 : Fonctions usuelles, 2 pages">TD <small>2 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch04" data-theme="fond" data-search="4 logique et raisonnement connecteurs, quantificateurs et grands types de raisonnement. ce chapitre introduit le vocabulaire, les notations et les outils nécessaires à la rédaction claire et rigoureuse d’une démonstration : connecteurs logiques et quantificateurs, négation d’une proposition, réciproque et contraposée, conditions nécessaires et suffisantes, contre-exemples, et les principaux types de raisonnement — par contraposée, par disjonction des cas, par analyse-synthèse, par l’absurde et par récurrence. fondamentaux">
+        <span class="num">4</span>
+        <div class="corps">
+          <h3>Logique et raisonnement</h3>
+          <p class="summary">Connecteurs, quantificateurs et grands types de raisonnement.</p>
+          <details><summary>Programme du chapitre</summary><p>Ce chapitre introduit le vocabulaire, les notations et les outils nécessaires à la rédaction claire et rigoureuse d’une démonstration : connecteurs logiques et quantificateurs, négation d’une proposition, réciproque et contraposée, conditions nécessaires et suffisantes, contre-exemples, et les principaux types de raisonnement — par contraposée, par disjonction des cas, par analyse-synthèse, par l’absurde et par récurrence.</p></details>
+        </div>
+        <div class="meta"><strong>Fondamentaux</strong><span>Mis à jour le 5 déc. 2025</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours04_logique-et-raisonnement.pdf" data-goatcounter-click="cours-04-logique-et-raisonnement" data-goatcounter-title="Cours 4 — Logique et raisonnement" aria-label="Cours, chapitre 4 : Logique et raisonnement, 12 pages">Cours <small>12 p.</small></a><a class="btn small" href="td/TD04_logique-et-raisonnement.pdf" data-goatcounter-click="td-04-logique-et-raisonnement" data-goatcounter-title="TD 4 — Logique et raisonnement" aria-label="TD, chapitre 4 : Logique et raisonnement, 2 pages">TD <small>2 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch05" data-theme="fond" data-search="5 calcul algébrique sommes, produits et formule du binôme. ce chapitre initie aux techniques fondamentales de calcul sur les sommes et produits de nombres réels ou complexes, notamment la formule du binôme. l’objectif est de développer l’aisance dans la manipulation des symboles et des expressions à travers des exemples variés et de difficulté progressive. fondamentaux">
+        <span class="num">5</span>
+        <div class="corps">
+          <h3>Calcul algébrique</h3>
+          <p class="summary">Sommes, produits et formule du binôme.</p>
+          <details><summary>Programme du chapitre</summary><p>Ce chapitre initie aux techniques fondamentales de calcul sur les sommes et produits de nombres réels ou complexes, notamment la formule du binôme. L’objectif est de développer l’aisance dans la manipulation des symboles et des expressions à travers des exemples variés et de difficulté progressive.</p></details>
+        </div>
+        <div class="meta"><strong>Fondamentaux</strong><span>Mis à jour le 7 nov. 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours05_calcul-algebrique.pdf" data-goatcounter-click="cours-05-calcul-algebrique" data-goatcounter-title="Cours 5 — Calcul algébrique" aria-label="Cours, chapitre 5 : Calcul algébrique, 13 pages">Cours <small>13 p.</small></a><a class="btn small" href="td/TD05_calcul-algebrique.pdf" data-goatcounter-click="td-05-calcul-algebrique" data-goatcounter-title="TD 5 — Calcul algébrique" aria-label="TD, chapitre 5 : Calcul algébrique, 3 pages">TD <small>3 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch06" data-theme="analyse" data-search="6 primitives et calcul intégral primitives usuelles, changement de variable, intégration par parties. ce chapitre introduit le calcul des primitives et les premières notions de calcul intégral. il s’agit de revoir et d’approfondir les techniques du lycée, de savoir calculer les primitives des fonctions usuelles et d’utiliser les méthodes d’intégration courantes — changement de variable, intégration par parties — en comprenant quand les appliquer. l’accent est mis sur la pratique et l’intuition du calcul intégral. analyse">
+        <span class="num">6</span>
+        <div class="corps">
+          <h3>Primitives et calcul intégral</h3>
+          <p class="summary">Primitives usuelles, changement de variable, intégration par parties.</p>
+          <details><summary>Programme du chapitre</summary><p>Ce chapitre introduit le calcul des primitives et les premières notions de calcul intégral. Il s’agit de revoir et d’approfondir les techniques du lycée, de savoir calculer les primitives des fonctions usuelles et d’utiliser les méthodes d’intégration courantes — changement de variable, intégration par parties — en comprenant quand les appliquer. L’accent est mis sur la pratique et l’intuition du calcul intégral.</p></details>
+        </div>
+        <div class="meta"><strong>Analyse</strong><span>Mis à jour le 28 nov. 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours06_primitives-et-calcul-integral.pdf" data-goatcounter-click="cours-06-primitives-et-calcul-integral" data-goatcounter-title="Cours 6 — Primitives et calcul intégral" aria-label="Cours, chapitre 6 : Primitives et calcul intégral, 11 pages">Cours <small>11 p.</small></a><a class="btn small" href="td/TD06_primitives-et-calcul-integral.pdf" data-goatcounter-click="td-06-primitives-et-calcul-integral" data-goatcounter-title="TD 6 — Primitives et calcul intégral" aria-label="TD, chapitre 6 : Primitives et calcul intégral, 5 pages">TD <small>5 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch07" data-theme="analyse" data-search="7 équations différentielles linéaires équations du premier et du second ordre, problème de cauchy. ce chapitre porte sur les équations différentielles linéaires du premier et du second ordre : résolution des équations homogènes, recherche d’une solution particulière, application au problème de cauchy, existence et unicité des solutions. analyse">
+        <span class="num">7</span>
+        <div class="corps">
+          <h3>Équations différentielles linéaires</h3>
+          <p class="summary">Équations du premier et du second ordre, problème de Cauchy.</p>
+          <details><summary>Programme du chapitre</summary><p>Ce chapitre porte sur les équations différentielles linéaires du premier et du second ordre : résolution des équations homogènes, recherche d’une solution particulière, application au problème de Cauchy, existence et unicité des solutions.</p></details>
+        </div>
+        <div class="meta"><strong>Analyse</strong><span>Mis à jour le 7 nov. 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours07_equations-differentielles.pdf" data-goatcounter-click="cours-07-equations-differentielles" data-goatcounter-title="Cours 7 — Équations différentielles linéaires" aria-label="Cours, chapitre 7 : Équations différentielles linéaires, 15 pages">Cours <small>15 p.</small></a><a class="btn small" href="td/TD07_equations-differentielles.pdf" data-goatcounter-click="td-07-equations-differentielles" data-goatcounter-title="TD 7 — Équations différentielles linéaires" aria-label="TD, chapitre 7 : Équations différentielles linéaires, 3 pages">TD <small>3 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch08" data-theme="algebre" data-search="8 systèmes linéaires résolution des systèmes d’équations linéaires par la méthode du pivot.  algèbre">
+        <span class="num">8</span>
+        <div class="corps">
+          <h3>Systèmes linéaires</h3>
+          <p class="summary">Résolution des systèmes d’équations linéaires par la méthode du pivot.</p>
+          
+        </div>
+        <div class="meta"><strong>Algèbre</strong><span>Mis à jour le 22 nov. 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours08_systemes-lineaires.pdf" data-goatcounter-click="cours-08-systemes-lineaires" data-goatcounter-title="Cours 8 — Systèmes linéaires" aria-label="Cours, chapitre 8 : Systèmes linéaires, 9 pages">Cours <small>9 p.</small></a><a class="btn small" href="td/TD08_systemes-lineaires.pdf" data-goatcounter-click="td-08-systemes-lineaires" data-goatcounter-title="TD 8 — Systèmes linéaires" aria-label="TD, chapitre 8 : Systèmes linéaires, 3 pages">TD <small>3 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch09" data-theme="geo" data-search="9 géométrie plane repères, produit scalaire, déterminant, droites et cercles. ce chapitre est consacré à la géométrie du plan euclidien : repères, coordonnées cartésiennes et polaires, vecteurs, produit scalaire et déterminant avec leurs interprétations géométriques, droites, cercles et transformations du plan sous forme géométrique et analytique. géométrie">
+        <span class="num">9</span>
+        <div class="corps">
+          <h3>Géométrie plane</h3>
+          <p class="summary">Repères, produit scalaire, déterminant, droites et cercles.</p>
+          <details><summary>Programme du chapitre</summary><p>Ce chapitre est consacré à la géométrie du plan euclidien : repères, coordonnées cartésiennes et polaires, vecteurs, produit scalaire et déterminant avec leurs interprétations géométriques, droites, cercles et transformations du plan sous forme géométrique et analytique.</p></details>
+        </div>
+        <div class="meta"><strong>Géométrie</strong><span>Mis à jour le 14 déc. 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours09_geometrie-plane.pdf" data-goatcounter-click="cours-09-geometrie-plane" data-goatcounter-title="Cours 9 — Géométrie plane" aria-label="Cours, chapitre 9 : Géométrie plane, 20 pages">Cours <small>20 p.</small></a><a class="btn small" href="td/TD09_geometrie-plane.pdf" data-goatcounter-click="td-09-geometrie-plane" data-goatcounter-title="TD 9 — Géométrie plane" aria-label="TD, chapitre 9 : Géométrie plane, 3 pages">TD <small>3 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch10" data-theme="geo" data-search="10 géométrie dans l’espace produit vectoriel, droites et plans, distances et projections. ce chapitre prolonge l’étude à l’espace euclidien : repères, vecteurs, produit scalaire et produit vectoriel, droites et plans par équations cartésiennes et paramétriques, distances, projections orthogonales et intersections. géométrie">
+        <span class="num">10</span>
+        <div class="corps">
+          <h3>Géométrie dans l’espace</h3>
+          <p class="summary">Produit vectoriel, droites et plans, distances et projections.</p>
+          <details><summary>Programme du chapitre</summary><p>Ce chapitre prolonge l’étude à l’espace euclidien : repères, vecteurs, produit scalaire et produit vectoriel, droites et plans par équations cartésiennes et paramétriques, distances, projections orthogonales et intersections.</p></details>
+        </div>
+        <div class="meta"><strong>Géométrie</strong><span>Mis à jour le 14 déc. 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours10_geometrie-dans-l-espace.pdf" data-goatcounter-click="cours-10-geometrie-dans-l-espace" data-goatcounter-title="Cours 10 — Géométrie dans l’espace" aria-label="Cours, chapitre 10 : Géométrie dans l’espace, 18 pages">Cours <small>18 p.</small></a><a class="btn small" href="td/TD10_geometrie-dans-l-espace.pdf" data-goatcounter-click="td-10-geometrie-dans-l-espace" data-goatcounter-title="TD 10 — Géométrie dans l’espace" aria-label="TD, chapitre 10 : Géométrie dans l’espace, 4 pages">TD <small>4 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch11" data-theme="fond" data-search="11 nombres réels ordre, inégalités, valeur absolue, bornes supérieure et inférieure. les propriétés fondamentales des nombres réels sont rappelées en mettant l’accent sur l’ordre : inégalités, valeur absolue, intervalles, puis axiome de la borne supérieure et notions de maximum, minimum, majorant et minorant. les quantificateurs servent à formuler rigoureusement ces propriétés et leurs négations. fondamentaux">
+        <span class="num">11</span>
+        <div class="corps">
+          <h3>Nombres réels</h3>
+          <p class="summary">Ordre, inégalités, valeur absolue, bornes supérieure et inférieure.</p>
+          <details><summary>Programme du chapitre</summary><p>Les propriétés fondamentales des nombres réels sont rappelées en mettant l’accent sur l’ordre : inégalités, valeur absolue, intervalles, puis axiome de la borne supérieure et notions de maximum, minimum, majorant et minorant. Les quantificateurs servent à formuler rigoureusement ces propriétés et leurs négations.</p></details>
+        </div>
+        <div class="meta"><strong>Fondamentaux</strong><span>Mis à jour le 30 janv. 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours11_nombres-reels.pdf" data-goatcounter-click="cours-11-nombres-reels" data-goatcounter-title="Cours 11 — Nombres réels" aria-label="Cours, chapitre 11 : Nombres réels, 8 pages">Cours <small>8 p.</small></a><a class="btn small" href="td/TD11_nombres-reels.pdf" data-goatcounter-click="td-11-nombres-reels" data-goatcounter-title="TD 11 — Nombres réels" aria-label="TD, chapitre 11 : Nombres réels, 3 pages">TD <small>3 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch12" data-theme="analyse" data-search="12 suites usuelles suites arithmétiques, géométriques et récurrentes linéaires d’ordre 2. un chapitre volontairement léger : suites arithmétiques, géométriques et arithmético-géométriques, puis suites récurrentes linéaires homogènes d’ordre deux, avec pour objectif principal la détermination de leur terme général. analyse">
+        <span class="num">12</span>
+        <div class="corps">
+          <h3>Suites usuelles</h3>
+          <p class="summary">Suites arithmétiques, géométriques et récurrentes linéaires d’ordre 2.</p>
+          <details><summary>Programme du chapitre</summary><p>Un chapitre volontairement léger : suites arithmétiques, géométriques et arithmético-géométriques, puis suites récurrentes linéaires homogènes d’ordre deux, avec pour objectif principal la détermination de leur terme général.</p></details>
+        </div>
+        <div class="meta"><strong>Analyse</strong><span>Mis à jour le 30 janv. 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours12_suites-usuelles.pdf" data-goatcounter-click="cours-12-suites-usuelles" data-goatcounter-title="Cours 12 — Suites usuelles" aria-label="Cours, chapitre 12 : Suites usuelles, 4 pages">Cours <small>4 p.</small></a><a class="btn small" href="td/TD12_suites-usuelles.pdf" data-goatcounter-click="td-12-suites-usuelles" data-goatcounter-title="TD 12 — Suites usuelles" aria-label="TD, chapitre 12 : Suites usuelles, 3 pages">TD <small>3 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch13" data-theme="analyse" data-search="13 suites numériques convergence, opérations sur les limites, suites extraites et monotones. ce chapitre étudie les suites numériques sous leurs aspects qualitatifs (monotonie, convergence, divergence) et quantitatifs (majoration, encadrement, vitesse de convergence) : limites et opérations, formes indéterminées, théorèmes de convergence, suites extraites, suites monotones et applications algorithmiques. analyse">
+        <span class="num">13</span>
+        <div class="corps">
+          <h3>Suites numériques</h3>
+          <p class="summary">Convergence, opérations sur les limites, suites extraites et monotones.</p>
+          <details><summary>Programme du chapitre</summary><p>Ce chapitre étudie les suites numériques sous leurs aspects qualitatifs (monotonie, convergence, divergence) et quantitatifs (majoration, encadrement, vitesse de convergence) : limites et opérations, formes indéterminées, théorèmes de convergence, suites extraites, suites monotones et applications algorithmiques.</p></details>
+        </div>
+        <div class="meta"><strong>Analyse</strong><span>Mis à jour le 30 déc. 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours13_suites-numeriques.pdf" data-goatcounter-click="cours-13-suites-numeriques" data-goatcounter-title="Cours 13 — Suites numériques" aria-label="Cours, chapitre 13 : Suites numériques, 14 pages">Cours <small>14 p.</small></a><a class="btn small" href="td/TD13_suites-numeriques.pdf" data-goatcounter-click="td-13-suites-numeriques" data-goatcounter-title="TD 13 — Suites numériques" aria-label="TD, chapitre 13 : Suites numériques, 7 pages">TD <small>7 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch14" data-theme="analyse" data-search="14 limites de fonctions limites finies et infinies, opérations, encadrement, formes indéterminées. les notions de limite pour les fonctions prolongent celles des suites : limite finie ou infinie en un point ou à l’infini, unicité, limites à gauche et à droite, opérations, théorèmes d’encadrement et de monotonie, formes indéterminées. analyse">
+        <span class="num">14</span>
+        <div class="corps">
+          <h3>Limites de fonctions</h3>
+          <p class="summary">Limites finies et infinies, opérations, encadrement, formes indéterminées.</p>
+          <details><summary>Programme du chapitre</summary><p>Les notions de limite pour les fonctions prolongent celles des suites : limite finie ou infinie en un point ou à l’infini, unicité, limites à gauche et à droite, opérations, théorèmes d’encadrement et de monotonie, formes indéterminées.</p></details>
+        </div>
+        <div class="meta"><strong>Analyse</strong><span>Mis à jour le 30 janv. 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours14_limites.pdf" data-goatcounter-click="cours-14-limites" data-goatcounter-title="Cours 14 — Limites de fonctions" aria-label="Cours, chapitre 14 : Limites de fonctions, 11 pages">Cours <small>11 p.</small></a><a class="btn small" href="td/TD14_limites.pdf" data-goatcounter-click="td-14-limites" data-goatcounter-title="TD 14 — Limites de fonctions" aria-label="TD, chapitre 14 : Limites de fonctions, 2 pages">TD <small>2 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch15" data-theme="analyse" data-search="15 continuité valeurs intermédiaires, bornes atteintes, dichotomie, fonction réciproque. continuité en un point puis sur un intervalle, caractérisation séquentielle, opérations sur les fonctions continues, théorème des valeurs intermédiaires et des bornes atteintes, méthode de dichotomie, continuité et stricte monotonie, et extension aux fonctions à valeurs complexes. analyse">
+        <span class="num">15</span>
+        <div class="corps">
+          <h3>Continuité</h3>
+          <p class="summary">Valeurs intermédiaires, bornes atteintes, dichotomie, fonction réciproque.</p>
+          <details><summary>Programme du chapitre</summary><p>Continuité en un point puis sur un intervalle, caractérisation séquentielle, opérations sur les fonctions continues, théorème des valeurs intermédiaires et des bornes atteintes, méthode de dichotomie, continuité et stricte monotonie, et extension aux fonctions à valeurs complexes.</p></details>
+        </div>
+        <div class="meta"><strong>Analyse</strong><span>Mis à jour le 10 mai 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours15_continuite.pdf" data-goatcounter-click="cours-15-continuite" data-goatcounter-title="Cours 15 — Continuité" aria-label="Cours, chapitre 15 : Continuité, 5 pages">Cours <small>5 p.</small></a><a class="btn small" href="td/TD15_continuite.pdf" data-goatcounter-click="td-15-continuite" data-goatcounter-title="TD 15 — Continuité" aria-label="TD, chapitre 15 : Continuité, 3 pages">TD <small>3 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch16" data-theme="analyse" data-search="16 dérivabilité rolle, accroissements finis, fonctions lipschitziennes, classe cᵏ, convexité. nombre dérivé, interprétations géométrique et cinématique, opérations sur les fonctions dérivables, théorème de rolle et des accroissements finis, variations, extremums et inégalités, fonctions lipschitziennes, dérivées d’ordre supérieur et classe cᵏ, convexité, et extension aux fonctions à valeurs complexes. analyse">
+        <span class="num">16</span>
+        <div class="corps">
+          <h3>Dérivabilité</h3>
+          <p class="summary">Rolle, accroissements finis, fonctions lipschitziennes, classe Cᵏ, convexité.</p>
+          <details><summary>Programme du chapitre</summary><p>Nombre dérivé, interprétations géométrique et cinématique, opérations sur les fonctions dérivables, théorème de Rolle et des accroissements finis, variations, extremums et inégalités, fonctions lipschitziennes, dérivées d’ordre supérieur et classe Cᵏ, convexité, et extension aux fonctions à valeurs complexes.</p></details>
+        </div>
+        <div class="meta"><strong>Analyse</strong><span>Mis à jour le 10 mai 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours16_derivabilite.pdf" data-goatcounter-click="cours-16-derivabilite" data-goatcounter-title="Cours 16 — Dérivabilité" aria-label="Cours, chapitre 16 : Dérivabilité, 9 pages">Cours <small>9 p.</small></a><a class="btn small" href="td/TD16_derivabilite.pdf" data-goatcounter-click="td-16-derivabilite" data-goatcounter-title="TD 16 — Dérivabilité" aria-label="TD, chapitre 16 : Dérivabilité, 3 pages">TD <small>3 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch17" data-theme="analyse" data-search="17 développements limités relations de comparaison, taylor-young et calculs asymptotiques. relations de comparaison (domination, négligeabilité, équivalence), développements limités usuels et formule de taylor-young, puis applications : calcul de limites, étude locale, asymptotes, position par rapport à la tangente, prolongement par continuité, extremums locaux et suites récurrentes. analyse">
+        <span class="num">17</span>
+        <div class="corps">
+          <h3>Développements limités</h3>
+          <p class="summary">Relations de comparaison, Taylor-Young et calculs asymptotiques.</p>
+          <details><summary>Programme du chapitre</summary><p>Relations de comparaison (domination, négligeabilité, équivalence), développements limités usuels et formule de Taylor-Young, puis applications : calcul de limites, étude locale, asymptotes, position par rapport à la tangente, prolongement par continuité, extremums locaux et suites récurrentes.</p></details>
+        </div>
+        <div class="meta"><strong>Analyse</strong><span>Mis à jour le 10 mai 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours17_developpements-limites.pdf" data-goatcounter-click="cours-17-developpements-limites" data-goatcounter-title="Cours 17 — Développements limités" aria-label="Cours, chapitre 17 : Développements limités, 9 pages">Cours <small>9 p.</small></a><a class="btn small" href="td/TD17_developpements-limites.pdf" data-goatcounter-click="td-17-developpements-limites" data-goatcounter-title="TD 17 — Développements limités" aria-label="TD, chapitre 17 : Développements limités, 2 pages">TD <small>2 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch18" data-theme="algebre" data-search="18 calcul matriciel opérations sur les matrices, pivot de gauss-jordan, inversion. matrices et opérations usuelles, produit matriciel et ses propriétés, opérations élémentaires et méthode du pivot de gauss-jordan pour résoudre des systèmes et inverser une matrice, matrices diagonales, triangulaires, symétriques et antisymétriques, transposée, groupe linéaire et puissances de matrices. algèbre">
+        <span class="num">18</span>
+        <div class="corps">
+          <h3>Calcul matriciel</h3>
+          <p class="summary">Opérations sur les matrices, pivot de Gauss-Jordan, inversion.</p>
+          <details><summary>Programme du chapitre</summary><p>Matrices et opérations usuelles, produit matriciel et ses propriétés, opérations élémentaires et méthode du pivot de Gauss-Jordan pour résoudre des systèmes et inverser une matrice, matrices diagonales, triangulaires, symétriques et antisymétriques, transposée, groupe linéaire et puissances de matrices.</p></details>
+        </div>
+        <div class="meta"><strong>Algèbre</strong><span>Mis à jour le 21 mai 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours18_calcul-matriciel.pdf" data-goatcounter-click="cours-18-calcul-matriciel" data-goatcounter-title="Cours 18 — Calcul matriciel" aria-label="Cours, chapitre 18 : Calcul matriciel, 19 pages">Cours <small>19 p.</small></a><a class="btn small" href="td/TD18_calcul-matriciel.pdf" data-goatcounter-click="td-18-calcul-matriciel" data-goatcounter-title="TD 18 — Calcul matriciel" aria-label="TD, chapitre 18 : Calcul matriciel, 3 pages">TD <small>3 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch19" data-theme="algebre" data-search="19 polynômes et fractions rationnelles racines, factorisation dans ℝ[x] et ℂ[x], éléments simples. opérations sur les polynômes et division euclidienne, divisibilité et racines, multiplicité, factorisation dans ℝ[x] et ℂ[x] et théorème de d’alembert-gauss, formules de leibniz et de taylor, puis fractions rationnelles et décomposition en éléments simples dans les cas classiques. algèbre">
+        <span class="num">19</span>
+        <div class="corps">
+          <h3>Polynômes et fractions rationnelles</h3>
+          <p class="summary">Racines, factorisation dans ℝ[X] et ℂ[X], éléments simples.</p>
+          <details><summary>Programme du chapitre</summary><p>Opérations sur les polynômes et division euclidienne, divisibilité et racines, multiplicité, factorisation dans ℝ[X] et ℂ[X] et théorème de d’Alembert-Gauss, formules de Leibniz et de Taylor, puis fractions rationnelles et décomposition en éléments simples dans les cas classiques.</p></details>
+        </div>
+        <div class="meta"><strong>Algèbre</strong><span>Mis à jour le 21 mai 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours19_polynomes-et-fractions-rationnelles.pdf" data-goatcounter-click="cours-19-polynomes-et-fractions-rationnelles" data-goatcounter-title="Cours 19 — Polynômes et fractions rationnelles" aria-label="Cours, chapitre 19 : Polynômes et fractions rationnelles, 16 pages">Cours <small>16 p.</small></a><a class="btn small" href="td/TD19_polynomes-et-fractions-rationnelles.pdf" data-goatcounter-click="td-19-polynomes-et-fractions-rationnelles" data-goatcounter-title="TD 19 — Polynômes et fractions rationnelles" aria-label="TD, chapitre 19 : Polynômes et fractions rationnelles, 3 pages">TD <small>3 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch20" data-theme="algebre" data-search="20 espaces vectoriels sous-espaces, familles libres et génératrices, sommes directes. structure d’espace vectoriel, sous-espaces, combinaisons linéaires et sous-espaces engendrés, familles génératrices, libres ou liées, sommes de sous-espaces, sommes directes et supplémentaires, bases et coordonnées. algèbre">
+        <span class="num">20</span>
+        <div class="corps">
+          <h3>Espaces vectoriels</h3>
+          <p class="summary">Sous-espaces, familles libres et génératrices, sommes directes.</p>
+          <details><summary>Programme du chapitre</summary><p>Structure d’espace vectoriel, sous-espaces, combinaisons linéaires et sous-espaces engendrés, familles génératrices, libres ou liées, sommes de sous-espaces, sommes directes et supplémentaires, bases et coordonnées.</p></details>
+        </div>
+        <div class="meta"><strong>Algèbre</strong><span>Mis à jour le 21 mai 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours20_espaces-vectoriels.pdf" data-goatcounter-click="cours-20-espaces-vectoriels" data-goatcounter-title="Cours 20 — Espaces vectoriels" aria-label="Cours, chapitre 20 : Espaces vectoriels, 6 pages">Cours <small>6 p.</small></a><a class="btn small" href="td/TD20_espaces-vectoriels.pdf" data-goatcounter-click="td-20-espaces-vectoriels" data-goatcounter-title="TD 20 — Espaces vectoriels" aria-label="TD, chapitre 20 : Espaces vectoriels, 2 pages">TD <small>2 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch21" data-theme="algebre" data-search="21 espaces vectoriels de dimension finie bases, dimension, rang et formule de grassmann. existence de bases, théorèmes de la base extraite et de la base incomplète, caractérisations des bases, calcul de dimensions et de rangs par l’algorithme de gauss, sous-espaces et supplémentaires en dimension finie, formule de grassmann. algèbre">
+        <span class="num">21</span>
+        <div class="corps">
+          <h3>Espaces vectoriels de dimension finie</h3>
+          <p class="summary">Bases, dimension, rang et formule de Grassmann.</p>
+          <details><summary>Programme du chapitre</summary><p>Existence de bases, théorèmes de la base extraite et de la base incomplète, caractérisations des bases, calcul de dimensions et de rangs par l’algorithme de Gauss, sous-espaces et supplémentaires en dimension finie, formule de Grassmann.</p></details>
+        </div>
+        <div class="meta"><strong>Algèbre</strong><span>Mis à jour le 1 juin 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours21_espaces-vectoriels-de-dimension-finie.pdf" data-goatcounter-click="cours-21-espaces-vectoriels-de-dimension-finie" data-goatcounter-title="Cours 21 — Espaces vectoriels de dimension finie" aria-label="Cours, chapitre 21 : Espaces vectoriels de dimension finie, 9 pages">Cours <small>9 p.</small></a><a class="btn small" href="td/TD21_espaces-vectoriels-de-dimension-finie.pdf" data-goatcounter-click="td-21-espaces-vectoriels-de-dimension-finie" data-goatcounter-title="TD 21 — Espaces vectoriels de dimension finie" aria-label="TD, chapitre 21 : Espaces vectoriels de dimension finie, 3 pages">TD <small>3 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch22" data-theme="algebre" data-search="22 applications linéaires noyau, image, isomorphismes et théorème du rang. applications linéaires, noyau et image, injectivité, surjectivité et bijectivité, isomorphismes, endomorphismes et automorphismes, détermination par l’image d’une base, interprétation géométrique, puis théorème du rang et ses conséquences. algèbre">
+        <span class="num">22</span>
+        <div class="corps">
+          <h3>Applications linéaires</h3>
+          <p class="summary">Noyau, image, isomorphismes et théorème du rang.</p>
+          <details><summary>Programme du chapitre</summary><p>Applications linéaires, noyau et image, injectivité, surjectivité et bijectivité, isomorphismes, endomorphismes et automorphismes, détermination par l’image d’une base, interprétation géométrique, puis théorème du rang et ses conséquences.</p></details>
+        </div>
+        <div class="meta"><strong>Algèbre</strong><span>Mis à jour le 1 juin 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours22_applications-lineaires.pdf" data-goatcounter-click="cours-22-applications-lineaires" data-goatcounter-title="Cours 22 — Applications linéaires" aria-label="Cours, chapitre 22 : Applications linéaires, 10 pages">Cours <small>10 p.</small></a><a class="btn small" href="td/TD22_applications-lineaires.pdf" data-goatcounter-click="td-22-applications-lineaires" data-goatcounter-title="TD 22 — Applications linéaires" aria-label="TD, chapitre 22 : Applications linéaires, 3 pages">TD <small>3 p.</small></a></div>
+      </li>
+      <li class="chapter" id="ch23" data-theme="algebre" data-search="23 représentations matricielles matrice d’une application linéaire, changement de base, matrices semblables. matrice d’une famille de vecteurs et d’une application linéaire dans des bases données, rang, noyau et image d’une matrice, lien avec les systèmes linéaires, changements de base et matrices semblables. algèbre">
+        <span class="num">23</span>
+        <div class="corps">
+          <h3>Représentations matricielles</h3>
+          <p class="summary">Matrice d’une application linéaire, changement de base, matrices semblables.</p>
+          <details><summary>Programme du chapitre</summary><p>Matrice d’une famille de vecteurs et d’une application linéaire dans des bases données, rang, noyau et image d’une matrice, lien avec les systèmes linéaires, changements de base et matrices semblables.</p></details>
+        </div>
+        <div class="meta"><strong>Algèbre</strong><span>Mis à jour le 10 juin 2026</span></div>
+        <div class="dl"><a class="btn primary small" href="cours/Cours23_representations-matricielles.pdf" data-goatcounter-click="cours-23-representations-matricielles" data-goatcounter-title="Cours 23 — Représentations matricielles" aria-label="Cours, chapitre 23 : Représentations matricielles, 19 pages">Cours <small>19 p.</small></a><a class="btn small" href="td/TD23_representations-matricielles.pdf" data-goatcounter-click="td-23-representations-matricielles" data-goatcounter-title="TD 23 — Représentations matricielles" aria-label="TD, chapitre 23 : Représentations matricielles, 3 pages">TD <small>3 p.</small></a></div>
+      </li>
+    </ol>
+    <p class="empty" hidden>Aucun chapitre ne correspond à votre recherche.</p>
+    <p class="merci">Je tiens à remercier vivement M. El Bakkali, dont le cours a été une source d’inspiration majeure.</p>
+  </section>
+  <section class="panneau" data-panneau="mpsi" aria-label="Chapitres MPSI" hidden>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Filtrer par thème"><button type="button" class="chip" data-filter="all" aria-pressed="true">Tous</button><button type="button" class="chip" data-filter="fond" aria-pressed="false">Fondamentaux</button><button type="button" class="chip" data-filter="analyse" aria-pressed="false">Analyse</button><button type="button" class="chip" data-filter="algebre" aria-pressed="false">Algèbre</button><button type="button" class="chip" data-filter="geo" aria-pressed="false">Géométrie</button><button type="button" class="chip" data-filter="proba" aria-pressed="false">Probabilités</button></div>
+      <input class="search" type="search" placeholder="Rechercher un chapitre" aria-label="Rechercher un chapitre">
+    </div>
+    <ol class="chapters">
+      <li class="chapter" id="mpsi01" data-theme="algebre" data-search="1 nombres complexes forme trigonométrique, équations algébriques, exponentielle complexe, géométrie.  algèbre">
+        <span class="num">1</span>
+        <div class="corps">
+          <h3>Nombres complexes</h3>
+          <p class="summary">Forme trigonométrique, équations algébriques, exponentielle complexe, géométrie.</p>
+          
+        </div>
+        <div class="meta"><strong>Algèbre</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi02" data-theme="analyse" data-search="2 fonctions usuelles exponentielle, logarithme, puissances, fonctions circulaires, hyperboliques et réciproques.  analyse">
+        <span class="num">2</span>
+        <div class="corps">
+          <h3>Fonctions usuelles</h3>
+          <p class="summary">Exponentielle, logarithme, puissances, fonctions circulaires, hyperboliques et réciproques.</p>
+          
+        </div>
+        <div class="meta"><strong>Analyse</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi03" data-theme="fond" data-search="3 logique et ensembles connecteurs, quantificateurs, types de raisonnement, ensembles.  fondamentaux">
+        <span class="num">3</span>
+        <div class="corps">
+          <h3>Logique et ensembles</h3>
+          <p class="summary">Connecteurs, quantificateurs, types de raisonnement, ensembles.</p>
+          
+        </div>
+        <div class="meta"><strong>Fondamentaux</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi04" data-theme="fond" data-search="4 applications, relations binaires injections, surjections, bijections, relations d’ordre et d’équivalence.  fondamentaux">
+        <span class="num">4</span>
+        <div class="corps">
+          <h3>Applications, relations binaires</h3>
+          <p class="summary">Injections, surjections, bijections, relations d’ordre et d’équivalence.</p>
+          
+        </div>
+        <div class="meta"><strong>Fondamentaux</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi05" data-theme="fond" data-search="5 calculs algébriques sommes et produits finis, sommes doubles, formule du binôme.  fondamentaux">
+        <span class="num">5</span>
+        <div class="corps">
+          <h3>Calculs algébriques</h3>
+          <p class="summary">Sommes et produits finis, sommes doubles, formule du binôme.</p>
+          
+        </div>
+        <div class="meta"><strong>Fondamentaux</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi06" data-theme="algebre" data-search="6 calcul matriciel et systèmes linéaires produit matriciel, opérations élémentaires, matrices inversibles, systèmes.  algèbre">
+        <span class="num">6</span>
+        <div class="corps">
+          <h3>Calcul matriciel et systèmes linéaires</h3>
+          <p class="summary">Produit matriciel, opérations élémentaires, matrices inversibles, systèmes.</p>
+          
+        </div>
+        <div class="meta"><strong>Algèbre</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi07" data-theme="fond" data-search="7 nombres réels borne supérieure, partie entière, densité, droite achevée.  fondamentaux">
+        <span class="num">7</span>
+        <div class="corps">
+          <h3>Nombres réels</h3>
+          <p class="summary">Borne supérieure, partie entière, densité, droite achevée.</p>
+          
+        </div>
+        <div class="meta"><strong>Fondamentaux</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi08" data-theme="analyse" data-search="8 suites numériques limites, suites monotones et adjacentes, théorème de bolzano-weierstrass.  analyse">
+        <span class="num">8</span>
+        <div class="corps">
+          <h3>Suites numériques</h3>
+          <p class="summary">Limites, suites monotones et adjacentes, théorème de Bolzano-Weierstrass.</p>
+          
+        </div>
+        <div class="meta"><strong>Analyse</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi09" data-theme="analyse" data-search="9 limites et continuité calcul des limites, continuité en un point et sur un intervalle.  analyse">
+        <span class="num">9</span>
+        <div class="corps">
+          <h3>Limites et continuité</h3>
+          <p class="summary">Calcul des limites, continuité en un point et sur un intervalle.</p>
+          
+        </div>
+        <div class="meta"><strong>Analyse</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi10" data-theme="analyse" data-search="10 dérivation, convexité accroissements finis, suites récurrentes, fonctions et inégalités convexes.  analyse">
+        <span class="num">10</span>
+        <div class="corps">
+          <h3>Dérivation, convexité</h3>
+          <p class="summary">Accroissements finis, suites récurrentes, fonctions et inégalités convexes.</p>
+          
+        </div>
+        <div class="meta"><strong>Analyse</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi11" data-theme="analyse" data-search="11 développements limités relations de comparaison, étude locale, développements asymptotiques.  analyse">
+        <span class="num">11</span>
+        <div class="corps">
+          <h3>Développements limités</h3>
+          <p class="summary">Relations de comparaison, étude locale, développements asymptotiques.</p>
+          
+        </div>
+        <div class="meta"><strong>Analyse</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi12" data-theme="analyse" data-search="12 primitives, équations différentielles intégration par parties, changement de variable, équations linéaires.  analyse">
+        <span class="num">12</span>
+        <div class="corps">
+          <h3>Primitives, équations différentielles</h3>
+          <p class="summary">Intégration par parties, changement de variable, équations linéaires.</p>
+          
+        </div>
+        <div class="meta"><strong>Analyse</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi13" data-theme="algebre" data-search="13 structures algébriques groupes, groupe symétrique, anneaux et corps.  algèbre">
+        <span class="num">13</span>
+        <div class="corps">
+          <h3>Structures algébriques</h3>
+          <p class="summary">Groupes, groupe symétrique, anneaux et corps.</p>
+          
+        </div>
+        <div class="meta"><strong>Algèbre</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi14" data-theme="algebre" data-search="14 arithmétique des entiers division euclidienne, pgcd, nombres premiers, congruences.  algèbre">
+        <span class="num">14</span>
+        <div class="corps">
+          <h3>Arithmétique des entiers</h3>
+          <p class="summary">Division euclidienne, PGCD, nombres premiers, congruences.</p>
+          
+        </div>
+        <div class="meta"><strong>Algèbre</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi15" data-theme="algebre" data-search="15 polynômes et fractions rationnelles racines, factorisation, interpolation de lagrange, fractions rationnelles.  algèbre">
+        <span class="num">15</span>
+        <div class="corps">
+          <h3>Polynômes et fractions rationnelles</h3>
+          <p class="summary">Racines, factorisation, interpolation de Lagrange, fractions rationnelles.</p>
+          
+        </div>
+        <div class="meta"><strong>Algèbre</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi16" data-theme="algebre" data-search="16 espaces vectoriels sous-espaces, familles de vecteurs, somme de deux sous-espaces.  algèbre">
+        <span class="num">16</span>
+        <div class="corps">
+          <h3>Espaces vectoriels</h3>
+          <p class="summary">Sous-espaces, familles de vecteurs, somme de deux sous-espaces.</p>
+          
+        </div>
+        <div class="meta"><strong>Algèbre</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi17" data-theme="algebre" data-search="17 applications linéaires noyau et image, projecteurs et symétries, formes linéaires, hyperplans.  algèbre">
+        <span class="num">17</span>
+        <div class="corps">
+          <h3>Applications linéaires</h3>
+          <p class="summary">Noyau et image, projecteurs et symétries, formes linéaires, hyperplans.</p>
+          
+        </div>
+        <div class="meta"><strong>Algèbre</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi18" data-theme="algebre" data-search="18 espaces vectoriels de dimension finie bases, dimension, rang, hyperplans et systèmes d’équations.  algèbre">
+        <span class="num">18</span>
+        <div class="corps">
+          <h3>Espaces vectoriels de dimension finie</h3>
+          <p class="summary">Bases, dimension, rang, hyperplans et systèmes d’équations.</p>
+          
+        </div>
+        <div class="meta"><strong>Algèbre</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi19" data-theme="geo" data-search="19 espaces affines translations, sous-espaces affines, barycentres, repères.  géométrie">
+        <span class="num">19</span>
+        <div class="corps">
+          <h3>Espaces affines</h3>
+          <p class="summary">Translations, sous-espaces affines, barycentres, repères.</p>
+          
+        </div>
+        <div class="meta"><strong>Géométrie</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi20" data-theme="analyse" data-search="20 intégration sur un segment fonctions continues par morceaux, sommes de riemann, formules de taylor.  analyse">
+        <span class="num">20</span>
+        <div class="corps">
+          <h3>Intégration sur un segment</h3>
+          <p class="summary">Fonctions continues par morceaux, sommes de Riemann, formules de Taylor.</p>
+          
+        </div>
+        <div class="meta"><strong>Analyse</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi21" data-theme="algebre" data-search="21 matrices (partie 2) représentation matricielle, changements de bases, rang, trace.  algèbre">
+        <span class="num">21</span>
+        <div class="corps">
+          <h3>Matrices (partie 2)</h3>
+          <p class="summary">Représentation matricielle, changements de bases, rang, trace.</p>
+          
+        </div>
+        <div class="meta"><strong>Algèbre</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi22" data-theme="algebre" data-search="22 déterminants formes n-linéaires alternées, déterminant d’une famille, d’un endomorphisme, d’une matrice.  algèbre">
+        <span class="num">22</span>
+        <div class="corps">
+          <h3>Déterminants</h3>
+          <p class="summary">Formes n-linéaires alternées, déterminant d’une famille, d’un endomorphisme, d’une matrice.</p>
+          
+        </div>
+        <div class="meta"><strong>Algèbre</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi23" data-theme="algebre" data-search="23 espaces préhilbertiens réels produit scalaire, orthogonalité, projection orthogonale, espaces euclidiens.  algèbre">
+        <span class="num">23</span>
+        <div class="corps">
+          <h3>Espaces préhilbertiens réels</h3>
+          <p class="summary">Produit scalaire, orthogonalité, projection orthogonale, espaces euclidiens.</p>
+          
+        </div>
+        <div class="meta"><strong>Algèbre</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi24" data-theme="analyse" data-search="24 intégrale sur un intervalle quelconque convergence, fonctions intégrables, relations de comparaison.  analyse">
+        <span class="num">24</span>
+        <div class="corps">
+          <h3>Intégrale sur un intervalle quelconque</h3>
+          <p class="summary">Convergence, fonctions intégrables, relations de comparaison.</p>
+          
+        </div>
+        <div class="meta"><strong>Analyse</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi25" data-theme="analyse" data-search="25 séries numériques séries à termes positifs, à termes quelconques, sommation des comparaisons.  analyse">
+        <span class="num">25</span>
+        <div class="corps">
+          <h3>Séries numériques</h3>
+          <p class="summary">Séries à termes positifs, à termes quelconques, sommation des comparaisons.</p>
+          
+        </div>
+        <div class="meta"><strong>Analyse</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi26" data-theme="analyse" data-search="26 fonctions de deux variables arcs paramétrés, dérivées partielles, extremums.  analyse">
+        <span class="num">26</span>
+        <div class="corps">
+          <h3>Fonctions de deux variables</h3>
+          <p class="summary">Arcs paramétrés, dérivées partielles, extremums.</p>
+          
+        </div>
+        <div class="meta"><strong>Analyse</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi27" data-theme="proba" data-search="27 dénombrement cardinaux, listes et permutations, combinaisons.  probabilités">
+        <span class="num">27</span>
+        <div class="corps">
+          <h3>Dénombrement</h3>
+          <p class="summary">Cardinaux, listes et permutations, combinaisons.</p>
+          
+        </div>
+        <div class="meta"><strong>Probabilités</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+      <li class="chapter" id="mpsi28" data-theme="proba" data-search="28 probabilités sur un univers fini conditionnement, indépendance, variables aléatoires, lois usuelles.  probabilités">
+        <span class="num">28</span>
+        <div class="corps">
+          <h3>Probabilités sur un univers fini</h3>
+          <p class="summary">Conditionnement, indépendance, variables aléatoires, lois usuelles.</p>
+          
+        </div>
+        <div class="meta"><strong>Probabilités</strong></div>
+        <div class="dl"><span class="bientot">Bientôt en ligne</span></div>
+      </li>
+    </ol>
+    <p class="empty" hidden>Aucun chapitre ne correspond à votre recherche.</p>
+  </section>
+</div>
+<script src="assets/js/chapitres.js"></script>
+
+<div class="wrap epreuves">
+  <section aria-labelledby="t-devoirs">
+    <h2 id="t-devoirs"><a href="Devoirs.html">Devoirs</a></h2>
+    <ul>
+      <li><a href="devoirs/DS04_2026-2027.pdf" data-goatcounter-click="ds-2026-2027-ds04" data-goatcounter-title="DS 4 (2026-2027)">DS 4</a> <span>20 nov. 2026 · 2 h</span><p>Sommes télescopiques, produits et primitives, la formule de Leibniz par les intégrales de tan²ⁿ, et une identité sur les nombres harmoniques.</p></li>
+      <li><a href="devoirs/DS03_2026-2027.pdf" data-goatcounter-click="ds-2026-2027-ds03" data-goatcounter-title="DS 3 (2026-2027)">DS 3</a> <span>30 oct. 2026 · 2 h</span><p>La fonction de Gudermann, puis les encadrements de Shafer–Fink pour arcsin et arctan.</p></li>
+      <li><a href="devoirs/DS02_2026-2027.pdf" data-goatcounter-click="ds-2026-2027-ds02" data-goatcounter-title="DS 2 (2026-2027)">DS 2</a> <span>2 oct. 2026 · 2 h</span><p>Caractérisation complexe des triangles équilatéraux, puis un problème ramené à l’étude d’une fonction réelle.</p></li>
+      <li><a href="devoirs/DS01_2026-2027.pdf" data-goatcounter-click="ds-2026-2027-ds01" data-goatcounter-title="DS 1 (2026-2027)">DS 1</a> <span>18 sept. 2026 · 2 h</span><p>Étude complète d’une fonction, équations trigonométriques et suite d’intégrales définie par récurrence.</p></li>
+      <li><a href="devoirs/CB02_2025-2026.pdf" data-goatcounter-click="cb-2025-2026-cb02" data-goatcounter-title="Concours blanc 2 (2025-2026)">Concours blanc 2</a> <span>19 mai 2026 · 4 h</span><p>Limites par développements limités, puissances et exponentielle d’une matrice, interpolation de Lagrange.</p></li>
+      <li><a href="devoirs/CB01_2025-2026.pdf" data-goatcounter-click="cb-2025-2026-cb01" data-goatcounter-title="Concours blanc 1 (2025-2026)">Concours blanc 1</a> <span>24 déc. 2025 · 3 h</span><p>Somme des carrés par quatre méthodes, exponentielle amortie et problème de Cauchy, équation du second ordre, intégrales de Wallis et de Gauss.</p></li>
+      <li><a href="devoirs/DL01.pdf" data-goatcounter-click="devoir-dl01" data-goatcounter-title="Devoir libre n°1">DL 1</a> <span>Rappels calculatoires</span><p>Cinq exercices indépendants pour consolider les techniques de calcul.</p></li>
+      <li><a href="devoirs/DL02.pdf" data-goatcounter-click="devoir-dl02" data-goatcounter-title="Devoir libre n°2">DL 2</a> <span>Nombres complexes</span><p>Calculer cos(π/17) et l’exprimer à l’aide de radicaux.</p></li>
+    </ul>
+  </section>
+  <section aria-labelledby="t-ve">
+    <h2 id="t-ve"><a href="verslexcellence.html">Vers l’Excellence</a></h2>
+    <ul>
+      <li><a href="vers-excellence/VE1.pdf" data-goatcounter-click="ve-ve1" data-goatcounter-title="Vers l&#x27;Excellence VE1">VE1</a> <span>Intermédiaire · 2 h</span><p>Deux problèmes : décomposition en éléments simples et sommes harmoniques, puis calcul d’une intégrale de Gauss.</p></li>
+      <li><a href="vers-excellence/VE2.pdf" data-goatcounter-click="ve-ve2" data-goatcounter-title="Vers l&#x27;Excellence VE2">VE2</a> <span>Intermédiaire · 2 h</span><p>Résolution guidée d’une équation différentielle linéaire du second ordre à coefficients variables.</p></li>
+      <li><a href="vers-excellence/VE3.pdf" data-goatcounter-click="ve-ve3" data-goatcounter-title="Vers l&#x27;Excellence VE3">VE3</a> <span>Exigeant · 4 h</span><p>Deux exercices et deux problèmes, dont la convergence de la somme des inverses des carrés vers π²/6.</p></li>
+      <li><a href="vers-excellence/VE4.pdf" data-goatcounter-click="ve-ve4" data-goatcounter-title="Vers l&#x27;Excellence VE4">VE4</a> <span>Exigeant · 3 h</span><p>Formule de Taylor avec reste intégral, liberté de la famille (1, e, e²) sur ℚ et majoration des dérivées successives d’une fonction bornée.</p></li>
+      <li><a href="vers-excellence/VE5.pdf" data-goatcounter-click="ve-ve5" data-goatcounter-title="Vers l&#x27;Excellence VE5">VE5</a> <span>Intermédiaire · 3 h</span><p>Limites de suites de matrices, puis interpolation de Lagrange et moindres carrés.</p></li>
+      <li><a href="vers-excellence/VE6.pdf" data-goatcounter-click="ve-ve6" data-goatcounter-title="Vers l&#x27;Excellence VE6">VE6</a> <span>Exigeant · 3 h</span><p>Polynôme annulateur et projection associée, puis décompositions de M₂(ℂ) en sous-espaces stables par M ↦ [A, M].</p></li>
+      <li><a href="vers-excellence/VE7.pdf" data-goatcounter-click="ve-ve7" data-goatcounter-title="Vers l&#x27;Excellence VE7">VE7</a> <span>Exigeant · 4 h</span><p>Matrices de Pascal, valeurs propres, étude d’une suite, permutations et graphes de permutations.</p></li>
+    </ul>
+  </section>
 </div>
 
 <section class="block" id="apropos">
   <div class="wrap about">
     <img src="img/background.jpg" alt="Ismail Sabor" width="960" height="1280" loading="lazy">
     <div>
-      <div class="eyebrow">À propos</div>
       <h2>Ismail Sabor</h2>
       <p class="intro">Professeur agrégé de mathématiques aux classes préparatoires (CPGE) du Lycée d’Excellence de Benguerir, Maroc.</p>
       <div class="timeline">
@@ -90,7 +654,6 @@
 <section class="block contact" id="contact">
   <div class="wrap grid">
     <div>
-      <div class="eyebrow">Contact</div>
       <h2>Une question ?</h2>
       <p>Élèves, parents ou collègues : écrivez-moi via le formulaire ou directement par e-mail.</p>
       <a class="mail" href="mailto:isma9l.s1bor@gmail.com">isma9l.s1bor@gmail.com</a>
