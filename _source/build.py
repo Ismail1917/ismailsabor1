@@ -24,6 +24,7 @@ THEMES = {
     "analyse": ("Analyse", "analyse"),
     "algebre": ("Algèbre", "algebre"),
     "geo":     ("Géométrie", "geo"),
+    "proba":   ("Probabilités", "proba"),
 }
 
 # (numéro, slug, titre, thème, résumé court, programme détaillé)
@@ -100,6 +101,69 @@ CHAPITRES = [
     (23, "representations-matricielles", "Représentations matricielles", "algebre",
      "Matrice d’une application linéaire, changement de base, matrices semblables.",
      "Matrice d’une famille de vecteurs et d’une application linéaire dans des bases données, rang, noyau et image d’une matrice, lien avec les systèmes linéaires, changements de base et matrices semblables."),
+]
+
+# Chapitres MPSI : (numéro, slug, titre, thème, résumé court)
+# Un chapitre affiche « Bientôt en ligne » tant que ses PDF ne sont pas dans
+# cours-mpsi/CoursNN_slug.pdf et td-mpsi/TDNN_slug.pdf ; les boutons
+# apparaissent d'eux-mêmes au lancement suivant de ce script.
+CHAPITRES_MPSI = [
+    (1, "nombres-complexes", "Nombres complexes", "algebre",
+     "Forme trigonométrique, équations algébriques, exponentielle complexe, géométrie."),
+    (2, "fonctions-usuelles", "Fonctions usuelles", "analyse",
+     "Exponentielle, logarithme, puissances, fonctions circulaires, hyperboliques et réciproques."),
+    (3, "logique-ensembles", "Logique et ensembles", "fond",
+     "Connecteurs, quantificateurs, types de raisonnement, ensembles."),
+    (4, "applications-relations", "Applications, relations binaires", "fond",
+     "Injections, surjections, bijections, relations d’ordre et d’équivalence."),
+    (5, "calculs-algebriques", "Calculs algébriques", "fond",
+     "Sommes et produits finis, sommes doubles, formule du binôme."),
+    (6, "calcul-matriciel", "Calcul matriciel et systèmes linéaires", "algebre",
+     "Produit matriciel, opérations élémentaires, matrices inversibles, systèmes."),
+    (7, "nombres-reels", "Nombres réels", "fond",
+     "Borne supérieure, partie entière, densité, droite achevée."),
+    (8, "suites-numeriques", "Suites numériques", "analyse",
+     "Limites, suites monotones et adjacentes, théorème de Bolzano-Weierstrass."),
+    (9, "limites-continuite", "Limites et continuité", "analyse",
+     "Calcul des limites, continuité en un point et sur un intervalle."),
+    (10, "derivation-convexite", "Dérivation, convexité", "analyse",
+     "Accroissements finis, suites récurrentes, fonctions et inégalités convexes."),
+    (11, "developpements-limites", "Développements limités", "analyse",
+     "Relations de comparaison, étude locale, développements asymptotiques."),
+    (12, "primitives-equations-differentielles", "Primitives, équations différentielles", "analyse",
+     "Intégration par parties, changement de variable, équations linéaires."),
+    (13, "structures-algebriques", "Structures algébriques", "algebre",
+     "Groupes, groupe symétrique, anneaux et corps."),
+    (14, "arithmetique", "Arithmétique des entiers", "algebre",
+     "Division euclidienne, PGCD, nombres premiers, congruences."),
+    (15, "polynomes-fractions-rationnelles", "Polynômes et fractions rationnelles", "algebre",
+     "Racines, factorisation, interpolation de Lagrange, fractions rationnelles."),
+    (16, "espaces-vectoriels", "Espaces vectoriels", "algebre",
+     "Sous-espaces, familles de vecteurs, somme de deux sous-espaces."),
+    (17, "applications-lineaires", "Applications linéaires", "algebre",
+     "Noyau et image, projecteurs et symétries, formes linéaires, hyperplans."),
+    (18, "dimension-finie", "Espaces vectoriels de dimension finie", "algebre",
+     "Bases, dimension, rang, hyperplans et systèmes d’équations."),
+    (19, "espaces-affines", "Espaces affines", "geo",
+     "Translations, sous-espaces affines, barycentres, repères."),
+    (20, "integration-segment", "Intégration sur un segment", "analyse",
+     "Fonctions continues par morceaux, sommes de Riemann, formules de Taylor."),
+    (21, "matrices-partie-2", "Matrices (partie 2)", "algebre",
+     "Représentation matricielle, changements de bases, rang, trace."),
+    (22, "determinants", "Déterminants", "algebre",
+     "Formes n-linéaires alternées, déterminant d’une famille, d’un endomorphisme, d’une matrice."),
+    (23, "espaces-prehilbertiens", "Espaces préhilbertiens réels", "algebre",
+     "Produit scalaire, orthogonalité, projection orthogonale, espaces euclidiens."),
+    (24, "integrale-intervalle-quelconque", "Intégrale sur un intervalle quelconque", "analyse",
+     "Convergence, fonctions intégrables, relations de comparaison."),
+    (25, "series-numeriques", "Séries numériques", "analyse",
+     "Séries à termes positifs, à termes quelconques, sommation des comparaisons."),
+    (26, "fonctions-deux-variables", "Fonctions de deux variables", "analyse",
+     "Arcs paramétrés, dérivées partielles, extremums."),
+    (27, "denombrement", "Dénombrement", "proba",
+     "Cardinaux, listes et permutations, combinaisons."),
+    (28, "probabilites-univers-fini", "Probabilités sur un univers fini", "proba",
+     "Conditionnement, indépendance, variables aléatoires, lois usuelles."),
 ]
 
 # Devoirs surveillés : (code, pdf, année scolaire, date, durée, chapitres, description)
@@ -196,10 +260,10 @@ def stars(n):
     s = "".join(STAR.format(c="on" if i < n else "off") for i in range(3))
     return f'<span class="stars" role="img" aria-label="Difficulté {n} sur 3 : {DIFF_LABEL[n]}">{s}<span class="stars-label">{DIFF_LABEL[n]}</span></span>'
 
-NAV = [("index.html", "Accueil"), ("Cours.html", "Cours & TD"), ("Devoirs.html", "Devoirs"),
+NAV = [("index.html", "Accueil"), ("Cours.html", "Cours et TD"), ("Devoirs.html", "Devoirs"),
        ("verslexcellence.html", "Vers l’Excellence"), ("index.html#contact", "Contact")]
 
-def page(filename, title, description, body, current, extra_head=""):
+def page(filename, title, description, body, current, extra_head="", bandeau=""):
     nav = "".join(
         f'<li><a href="{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a></li>'
         for href, label in NAV)
@@ -241,6 +305,10 @@ def page(filename, title, description, body, current, extra_head=""):
   </div>
 </header>
 <main>
+<div class="bandeau">
+  <div class="wrap">{bandeau}
+  </div>
+</div>
 {body}
 </main>
 <footer class="site-footer">
@@ -261,78 +329,82 @@ def write(name, content):
 # --------------------------------------------------------------------------
 # Cours & TD
 # --------------------------------------------------------------------------
-def build_cours():
-    rows = []
-    for n, slug, titre, theme, resume, prog in CHAPITRES:
-        cours, td = f"cours/Cours{n:02d}_{slug}.pdf", f"td/TD{n:02d}_{slug}.pdf"
-        pc, dc = pdf_info(cours)
-        pt, dt = pdf_info(td)
-        maj = max(dc, dt)
-        tname, tcls = THEMES[theme]
-        details = f"<details><summary>Programme du chapitre</summary><p>{esc(prog)}</p></details>" if prog else ""
-        search = esc(f"{n} {titre} {resume} {prog} {tname}".lower())
-        rows.append(f"""
-    <article class="chapter" id="ch{n:02d}" data-theme="{theme}" data-search="{search}">
-      <div class="icon theme-{tcls}" aria-hidden="true">{ICONS[theme]}</div>
-      <div>
-        <div class="num">Chapitre {n}</div>
-        <h3>{esc(titre)}</h3>
-        <p class="summary">{esc(resume)}</p>
-        <div class="meta"><span class="theme-tag c-{tcls}">{tname}</span><span>Mis à jour le {fdate(maj)}</span></div>
-        {details}
-      </div>
-      <div class="dl">
-        <a class="btn primary small" href="{cours}" data-goatcounter-click="cours-{n:02d}-{slug}" data-goatcounter-title="Cours {n} — {esc(titre)}">{ICON_DL}Cours <small>{pc} p.</small></a>
-        <a class="btn small" href="{td}" data-goatcounter-click="td-{n:02d}-{slug}" data-goatcounter-title="TD {n} — {esc(titre)}">{ICON_DL}TD <small>{pt} p.</small></a>
-      </div>
-    </article>""")
+# Onglets TSI / MPSI, posés au bas du bandeau bordeaux
+def onglets():
+    return f"""
+    <div class="onglets" role="group" aria-label="Choisir la classe">
+      <button type="button" data-classe="tsi" aria-pressed="true"><strong>TSI</strong><span>1ère année, {len(CHAPITRES)} chapitres</span></button>
+      <button type="button" data-classe="mpsi" aria-pressed="false"><strong>MPSI</strong><span>1ère année, {len(CHAPITRES_MPSI)} chapitres</span></button>
+    </div>"""
 
-    chips = '<button class="chip" data-filter="all" aria-pressed="true">Tous</button>' + "".join(
-        f'<button class="chip" data-filter="{k}" aria-pressed="false"><span class="dot theme-{v[1]}"></span>{v[0]}</button>'
-        for k, v in THEMES.items())
+def bouton_pdf(genre, pdf, code, n, titre):
+    p, _ = pdf_info(pdf)
+    plein = " primary" if genre == "Cours" else ""
+    return (f'<a class="btn{plein} small" href="{pdf}" data-goatcounter-click="{code}" '
+            f'data-goatcounter-title="{genre} {n} — {esc(titre)}" aria-label="{genre}, chapitre {n} : {esc(titre)}, {p} pages">'
+            f'{genre} <small>{p} p.</small></a>')
 
-    body = f"""
-<div class="wrap">
-  <div class="page-head">
-    <div class="eyebrow">1ère année TSI</div>
-    <h1>Cours &amp; TD</h1>
-    <p class="lead">Les {len(CHAPITRES)} chapitres du programme de première année TSI, dans l’ordre du cours. Pour chaque chapitre : le polycopié de cours et la feuille de TD.</p>
-    <p class="lead" style="font-size:.95rem">Je tiens à remercier vivement M. El Bakkali, dont le cours a été une source d’inspiration majeure.</p>
-  </div>
-  <div class="toolbar" role="toolbar" aria-label="Filtrer les chapitres">
-    {chips}
-    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input type="search" id="q" placeholder="Rechercher un chapitre…" aria-label="Rechercher un chapitre"></label>
-  </div>
-  <div class="chapters">{"".join(rows)}
-    <p class="empty" id="empty">Aucun chapitre ne correspond à votre recherche.</p>
-  </div>
+def ligne_chapitre(ident, n, titre, theme, resume, prog, pdfs, slug, prefixe):
+    """pdfs = [("Cours", chemin), ("TD", chemin)] ; les PDF absents sont ignorés."""
+    tname = THEMES[theme][0]
+    presents = [(g, p) for g, p in pdfs if os.path.exists(p)]
+    if presents:
+        maj = f"<span>Mis à jour le {fdate(max(pdf_info(p)[1] for _, p in presents))}</span>"
+        dl = "".join(bouton_pdf(g, p, f"{g.lower()}-{prefixe}{n:02d}-{slug}", n, titre) for g, p in presents)
+    else:
+        maj, dl = "", '<span class="bientot">Bientôt en ligne</span>'
+    details = f"<details><summary>Programme du chapitre</summary><p>{esc(prog)}</p></details>" if prog else ""
+    search = esc(f"{n} {titre} {resume} {prog} {tname}".lower())
+    return f"""
+      <li class="chapter" id="{ident}" data-theme="{theme}" data-search="{search}">
+        <span class="num">{n}</span>
+        <div class="corps">
+          <h3>{esc(titre)}</h3>
+          <p class="summary">{esc(resume)}</p>
+          {details}
+        </div>
+        <div class="meta"><strong>{tname}</strong>{maj}</div>
+        <div class="dl">{dl}</div>
+      </li>"""
+
+def panneau(classe, lignes, themes, note=""):
+    chips = '<button type="button" class="chip" data-filter="all" aria-pressed="true">Tous</button>' + "".join(
+        f'<button type="button" class="chip" data-filter="{k}" aria-pressed="false">{v[0]}</button>'
+        for k, v in THEMES.items() if k in themes)
+    cache = "" if classe == "tsi" else " hidden"
+    return f"""
+  <section class="panneau" data-panneau="{classe}" aria-label="Chapitres {classe.upper()}"{cache}>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Filtrer par thème">{chips}</div>
+      <input class="search" type="search" placeholder="Rechercher un chapitre" aria-label="Rechercher un chapitre">
+    </div>
+    <ol class="chapters">{"".join(lignes)}
+    </ol>
+    <p class="empty" hidden>Aucun chapitre ne correspond à votre recherche.</p>{note}
+  </section>"""
+
+def liste_chapitres():
+    tsi = [ligne_chapitre(f"ch{n:02d}", n, t, th, r, prog,
+                          [("Cours", f"cours/Cours{n:02d}_{s}.pdf"), ("TD", f"td/TD{n:02d}_{s}.pdf")], s, "")
+           for n, s, t, th, r, prog in CHAPITRES]
+    mpsi = [ligne_chapitre(f"mpsi{n:02d}", n, t, th, r, "",
+                           [("Cours", f"cours-mpsi/Cours{n:02d}_{s}.pdf"), ("TD", f"td-mpsi/TD{n:02d}_{s}.pdf")], s, "mpsi-")
+            for n, s, t, th, r in CHAPITRES_MPSI]
+    merci = """
+    <p class="merci">Je tiens à remercier vivement M. El Bakkali, dont le cours a été une source d’inspiration majeure.</p>"""
+    return f"""
+<div class="wrap" id="chapitres">
+  <noscript><style>.panneau[hidden] {{ display: block; }}</style></noscript>{panneau("tsi", tsi, {c[3] for c in CHAPITRES}, merci)}{panneau("mpsi", mpsi, {c[3] for c in CHAPITRES_MPSI})}
 </div>
-<script>
-(function () {{
-  var chips = document.querySelectorAll('.chip'), q = document.getElementById('q'),
-      rows = document.querySelectorAll('.chapter'), empty = document.getElementById('empty'), theme = 'all';
-  function norm(s) {{ return s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); }}
-  function apply() {{
-    var t = norm(q.value.trim()), shown = 0;
-    rows.forEach(function (r) {{
-      var ok = (theme === 'all' || r.dataset.theme === theme) && (!t || norm(r.dataset.search).indexOf(t) > -1);
-      r.style.display = ok ? '' : 'none'; if (ok) shown++;
-    }});
-    empty.style.display = shown ? 'none' : 'block';
-  }}
-  chips.forEach(function (c) {{
-    c.addEventListener('click', function () {{
-      chips.forEach(function (x) {{ x.setAttribute('aria-pressed', 'false'); }});
-      c.setAttribute('aria-pressed', 'true'); theme = c.dataset.filter; apply();
-    }});
-  }});
-  q.addEventListener('input', apply);
-}})();
-</script>"""
-    write("Cours.html", page("Cours.html", "Cours et TD de mathématiques — 1ère année TSI | Ismail Sabor",
-                             "Les 24 chapitres de mathématiques de première année TSI : polycopiés de cours et feuilles de TD à télécharger.",
-                             body, "Cours.html"))
+<script src="assets/js/chapitres.js"></script>"""
+
+def build_cours():
+    bandeau = f"""
+    <h1>Cours et TD</h1>
+    <p class="lead">Pour chaque chapitre, dans l’ordre du programme : le polycopié de cours et la feuille de TD.</p>{onglets()}"""
+    write("Cours.html", page("Cours.html", "Cours et TD de mathématiques — 1ère année TSI et MPSI | Ismail Sabor",
+                             "Les chapitres de mathématiques de première année TSI et MPSI : polycopiés de cours et feuilles de TD.",
+                             liste_chapitres(), "Cours.html", bandeau=bandeau))
 
     # anciennes pages ChapitreN.html : redirection vers la bonne ligne
     for n, slug, titre, *_ in CHAPITRES:
@@ -391,17 +463,15 @@ def build_devoirs():
   <h2 class="section-title">Année 2024-2025</h2>
   <div class="cards">{"".join(cards)}
   </div>""")
-    body = f"""
-<div class="wrap">
-  <div class="page-head">
-    <div class="eyebrow">1ère année TSI</div>
+    bandeau = """
     <h1>Devoirs</h1>
-    <p class="lead">Les devoirs surveillés, concours blancs et devoirs libres, classés par année scolaire. Le meilleur moyen de s’entraîner avant une épreuve.</p>
-  </div>{"".join(sections)}
+    <p class="lead">Les devoirs surveillés, concours blancs et devoirs libres de première année TSI, classés par année scolaire. Le meilleur moyen de s’entraîner avant une épreuve.</p>"""
+    body = f"""
+<div class="wrap contenu">{"".join(sections)}
 </div>"""
     write("Devoirs.html", page("Devoirs.html", "Devoirs surveillés et devoirs libres — 1ère année TSI | Ismail Sabor",
                                "Devoirs surveillés (DS) et devoirs libres de mathématiques de première année TSI, à télécharger.",
-                               body, "Devoirs.html"))
+                               body, "Devoirs.html", bandeau=bandeau))
 
 # --------------------------------------------------------------------------
 # Vers l'Excellence
@@ -424,23 +494,16 @@ def build_ve():
     </article>""")
     used = sorted({c for *_, chaps in VERS_EXCELLENCE for c in chaps})
     opts = "".join(f'<option value="{c}">Ch. {c} — {esc(titres[c])}</option>' for c in used)
-    body = f"""
-<div class="wrap">
-  <div class="page-head">
-    <div class="eyebrow">Préparation aux concours</div>
+    bandeau = """
     <h1>Vers l’Excellence</h1>
-    <p class="lead">Des sujets inspirés des concours de mathématiques français et marocains, adaptés au programme de première année TSI. Chaque sujet indique les chapitres à maîtriser et un niveau de difficulté pour guider votre progression.</p>
-  </div>
-  <div class="legend">
-    {stars(1)} {stars(2)} {stars(3)}
-  </div>
+    <p class="lead">Des sujets inspirés des concours de mathématiques français et marocains, adaptés au programme de première année TSI. Chaque sujet indique les chapitres à maîtriser et un niveau de difficulté pour guider votre progression.</p>"""
+    body = f"""
+<div class="wrap contenu">
   <div class="toolbar">
-    <label class="search" style="margin-left:0;max-width:380px">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-      <select id="chap" aria-label="Filtrer par chapitre" style="width:100%;padding:9px 14px 9px 38px;border-radius:999px;border:1.5px solid var(--line);font:inherit;background:var(--card)">
-        <option value="">Tous les chapitres</option>{opts}
-      </select>
-    </label>
+    <div class="legend">{stars(1)} {stars(2)} {stars(3)}</div>
+    <select id="chap" class="search" aria-label="Filtrer par chapitre">
+      <option value="">Tous les chapitres</option>{opts}
+    </select>
   </div>
   <div class="cards">{"".join(cards)}
   </div>
@@ -455,7 +518,7 @@ document.getElementById('chap').addEventListener('change', function () {{
 </script>"""
     write("verslexcellence.html", page("verslexcellence.html", "Vers l’Excellence — sujets de concours, 1ère année TSI | Ismail Sabor",
                                        "Sujets inspirés des concours (CNC, concours français) adaptés à la première année TSI, avec niveau de difficulté et chapitres concernés.",
-                                       body, "verslexcellence.html"))
+                                       body, "verslexcellence.html", bandeau=bandeau))
 
 # --------------------------------------------------------------------------
 # Accueil
@@ -468,34 +531,41 @@ SOCIAL = {
 }
 
 def build_index():
-    nb_ch = len(CHAPITRES)
+    lignes_ds = [(f"{KIND[c[:2]]} {int(c[2:])}", pdf, f"{fdate(d)} · {duree}", desc, f"{c[:2].lower()}-{y}-{c.lower()}", f"{KIND[c[:2]]} {int(c[2:])} ({y})")
+                 for c, pdf, y, d, duree, _, desc in sorted(DS, key=lambda x: x[3], reverse=True)]
+    lignes_ds += [(f"DL {int(c[2:])}", pdf, theme, desc, f"devoir-{c.lower()}", titre) for c, pdf, titre, theme, desc in DEVOIRS]
+    lignes_ve = [(c, pdf, f"{DIFF_LABEL[diff]} · {DUREE_VE[c]}", desc, f"ve-{c.lower()}", f"Vers l'Excellence {c}")
+                 for c, pdf, diff, _, desc, _ in VERS_EXCELLENCE]
+    def liste(lignes):
+        return "".join(f"""
+      <li><a href="{pdf}" data-goatcounter-click="{code}" data-goatcounter-title="{esc(gt)}">{nom}</a> <span>{esc(info)}</span><p>{esc(desc)}</p></li>"""
+                       for nom, pdf, info, desc, code, gt in lignes)
+    bandeau = f"""
+    <div class="accroche">
+      <h1>Maybe it’s not about being, but <em>becoming</em>.</h1>
+      <p class="lead">Cours, TD et sujets de préparation aux concours de mathématiques pour les classes préparatoires.</p>
+    </div>{onglets()}"""
     socials = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{k}"><svg viewBox="0 0 24 24">{p}</svg></a>'
                       for k, (u, p) in SOCIAL.items())
-    body = f"""
-<section class="hero">
-  <div class="wrap">
-    <h1>Maybe it’s not about <em>being</em>,<br>but <em>becoming</em>.</h1>
-    <p>Cours, TD et sujets de préparation aux concours de mathématiques pour la première année TSI.</p>
-    <div class="actions">
-      <a class="btn solid-light" href="Cours.html">Accéder aux cours &amp; TD</a>
-      <a class="btn light" href="verslexcellence.html">Vers l’Excellence</a>
-    </div>
-  </div>
-</section>
+    body = f"""{liste_chapitres()}
 
-<div class="wrap">
-  <div class="quick">
-    <a href="Cours.html"><div class="eyebrow">Élèves</div><h3>Cours &amp; TD</h3><p>Polycopiés de cours et feuilles d’exercices, chapitre par chapitre.</p><span class="count">{nb_ch} chapitres →</span></a>
-    <a href="Devoirs.html"><div class="eyebrow">Élèves</div><h3>Devoirs</h3><p>Devoirs surveillés de l’année et devoirs libres pour s’entraîner.</p><span class="count">{len(DS) + len(DEVOIRS)} devoirs →</span></a>
-    <a href="verslexcellence.html"><div class="eyebrow">Concours</div><h3>Vers l’Excellence</h3><p>Sujets de concours adaptés, classés par difficulté.</p><span class="count">{len(VERS_EXCELLENCE)} sujets →</span></a>
-  </div>
+<div class="wrap epreuves">
+  <section aria-labelledby="t-devoirs">
+    <h2 id="t-devoirs"><a href="Devoirs.html">Devoirs</a></h2>
+    <ul>{liste(lignes_ds)}
+    </ul>
+  </section>
+  <section aria-labelledby="t-ve">
+    <h2 id="t-ve"><a href="verslexcellence.html">Vers l’Excellence</a></h2>
+    <ul>{liste(lignes_ve)}
+    </ul>
+  </section>
 </div>
 
 <section class="block" id="apropos">
   <div class="wrap about">
     <img src="img/background.jpg" alt="Ismail Sabor" width="960" height="1280" loading="lazy">
     <div>
-      <div class="eyebrow">À propos</div>
       <h2>Ismail Sabor</h2>
       <p class="intro">Professeur agrégé de mathématiques aux classes préparatoires (CPGE) du Lycée d’Excellence de Benguerir, Maroc.</p>
       <div class="timeline">
@@ -526,7 +596,6 @@ def build_index():
 <section class="block contact" id="contact">
   <div class="wrap grid">
     <div>
-      <div class="eyebrow">Contact</div>
       <h2>Une question ?</h2>
       <p>Élèves, parents ou collègues : écrivez-moi via le formulaire ou directement par e-mail.</p>
       <a class="mail" href="mailto:isma9l.s1bor@gmail.com">isma9l.s1bor@gmail.com</a>
@@ -559,7 +628,7 @@ def build_index():
 </script>"""
     write("index.html", page("index.html", "Ismail Sabor — Professeur de mathématiques, CPGE Lydex Benguerir",
                              "Ismail Sabor, professeur agrégé de mathématiques aux CPGE Lydex Benguerir : cours, TD, devoirs et sujets de concours pour la première année TSI.",
-                             body, "index.html"))
+                             body, "index.html", bandeau=bandeau))
 
 def build_sitemap():
     today = datetime.date.today().isoformat()
