@@ -269,9 +269,12 @@ def stars(n):
 NAV = [("index.html", "Accueil"), ("Cours.html", "Cours et TD"), ("Devoirs.html", "Devoirs"),
        ("verslexcellence.html", "Vers l’Excellence"), ("index.html#contact", "Contact")]
 
+# Réservées aux TSI : masquées (menu et accueil) quand l'onglet MPSI est choisi
+RESERVE_TSI = {"Devoirs.html", "verslexcellence.html"}
+
 def page(filename, title, description, body, current, extra_head="", bandeau=""):
     nav = "".join(
-        f'<li><a href="{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a></li>'
+        f'<li{" data-tsi" if href in RESERVE_TSI else ""}><a href="{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a></li>'
         for href, label in NAV)
     url = SITE + ("/" if filename == "index.html" else "/" + filename)
     return f"""<!DOCTYPE html>
@@ -402,7 +405,7 @@ def liste_chapitres():
 <div class="wrap" id="chapitres">
   <noscript><style>.panneau[hidden] {{ display: block; }}</style></noscript>{panneau("tsi", tsi, {c[3] for c in CHAPITRES}, merci)}{panneau("mpsi", mpsi, {c[3] for c in CHAPITRES_MPSI})}
 </div>
-<script src="assets/js/chapitres.js"></script>"""
+<script src="assets/js/chapitres.js" defer></script>"""
 
 def build_cours():
     bandeau = f"""
@@ -537,14 +540,14 @@ SOCIAL = {
 }
 
 def build_index():
-    lignes_ds = [(f"{KIND[c[:2]]} {int(c[2:])}", pdf, f"{fdate(d)} · {duree}", desc, f"{c[:2].lower()}-{y}-{c.lower()}", f"{KIND[c[:2]]} {int(c[2:])} ({y})")
+    lignes_ds = [(f"{KIND[c[:2]]} {int(c[2:])}", pdf, f"<span>{fdate(d)} · {duree}</span>", desc, f"{c[:2].lower()}-{y}-{c.lower()}", f"{KIND[c[:2]]} {int(c[2:])} ({y})")
                  for c, pdf, y, d, duree, _, desc in sorted(DS, key=lambda x: x[3], reverse=True)]
-    lignes_ds += [(f"DL {int(c[2:])}", pdf, theme, desc, f"devoir-{c.lower()}", titre) for c, pdf, titre, theme, desc in DEVOIRS]
-    lignes_ve = [(c, pdf, f"{DIFF_LABEL[diff]} · {DUREE_VE[c]}", desc, f"ve-{c.lower()}", f"Vers l'Excellence {c}")
+    lignes_ds += [(f"DL {int(c[2:])}", pdf, f"<span>{esc(theme)}</span>", desc, f"devoir-{c.lower()}", titre) for c, pdf, titre, theme, desc in DEVOIRS]
+    lignes_ve = [(c, pdf, f"{stars(diff)} <span>· {DUREE_VE[c]}</span>", desc, f"ve-{c.lower()}", f"Vers l'Excellence {c}")
                  for c, pdf, diff, _, desc, _ in VERS_EXCELLENCE]
     def liste(lignes):
         return "".join(f"""
-      <li><a href="{pdf}" data-goatcounter-click="{code}" data-goatcounter-title="{esc(gt)}">{nom}</a> <span>{esc(info)}</span><p>{esc(desc)}</p></li>"""
+      <li><a href="{pdf}" data-goatcounter-click="{code}" data-goatcounter-title="{esc(gt)}">{nom}</a> {info}<p>{esc(desc)}</p></li>"""
                        for nom, pdf, info, desc, code, gt in lignes)
     bandeau = f"""
     <div class="accroche">
@@ -555,7 +558,7 @@ def build_index():
                       for k, (u, p) in SOCIAL.items())
     body = f"""{liste_chapitres()}
 
-<div class="wrap epreuves">
+<div class="wrap epreuves" data-tsi>
   <section aria-labelledby="t-devoirs">
     <h2 id="t-devoirs"><a href="Devoirs.html">Devoirs</a></h2>
     <ul>{liste(lignes_ds)}

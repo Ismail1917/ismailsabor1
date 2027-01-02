@@ -199,6 +199,8 @@ p { margin: 0 0 1em; }
 .stars svg { width: 18px; height: 18px; }
 .stars .on { fill: var(--orange); }
 .stars .off { fill: #d9cccc; }
+.epreuves li .stars { align-items: baseline; }
+.epreuves li .stars svg { position: relative; top: 3px; }
 .stars-label { font-size: .93rem; color: var(--muted); margin-left: 6px; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 @media (max-width: 900px) {

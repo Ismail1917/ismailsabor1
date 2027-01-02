@@ -8,6 +8,8 @@
   function choisir(classe) {
     onglets.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.classe === classe)); });
     panneaux.forEach(function (p) { p.hidden = p.dataset.panneau !== classe; });
+    /* Devoirs et Vers l'Excellence ne concernent que les TSI */
+    document.querySelectorAll('[data-tsi]').forEach(function (e) { e.hidden = classe !== 'tsi'; });
   }
 
   panneaux.forEach(function (p) {
